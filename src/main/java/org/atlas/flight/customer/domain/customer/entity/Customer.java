@@ -15,53 +15,53 @@ import java.time.LocalDateTime;
 
 @Getter
 @Entity
-@Table(name = "CUSTOMER")
+@Table(name = "TBL_CUST")
 @EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = lombok.AccessLevel.PROTECTED)
 public class Customer {
 	@Id
-	@Column(name = "CUSTOMER_ID", length = 30, nullable = false)
+	@Column(name = "CUST_ID", length = 30, nullable = false)
 	private String customerId;
 	
-	@Column(name = "CUSTOMER_NUMBER", length = 12, nullable = false)
+	@Column(name = "CUST_NO", length = 12, nullable = false)
 	private String customerNumber;
 	
-	@Column(name = "KOR_FIRST_NAME", length = 30, nullable = false)
+	@Column(name = "KORN_GVNM", length = 30, nullable = false)
 	private String korFirstName;
 	
-	@Column(name = "KOR_LAST_NAME", length = 30, nullable = false)
+	@Column(name = "KORN_SRNM", length = 30, nullable = false)
 	private String korLastName;
 	
-	@Column(name = "ENG_FIRST_NAME", length = 30, nullable = false)
+	@Column(name = "ENG_GVNM", length = 30, nullable = false)
 	private String engFirstName;
 	
-	@Column(name = "ENG_LAST_NAME", length = 30, nullable = false)
+	@Column(name = "ENG_SRNM", length = 30, nullable = false)
 	private String engLastName;
 
-	@Column(name = "BIRTHDAY", nullable = false)
+	@Column(name = "BRDT", nullable = false)
 	private LocalDate birthday;
 	
-	@Column(name = "GENDER_CD", length = 6, nullable = false)
+	@Column(name = "GNDR_CD", length = 6, nullable = false)
 	private String genderCd;
 	
-	@Column(name = "PHONE_COUNTRY_CD", length = 6, nullable = false)
+	@Column(name = "MBL_NTN_CD", length = 6, nullable = false)
 	private String phoneCountryCd;
 
 	@Convert(converter = CryptoConverter.class)
-	@Column(name = "PHONE_NUMBER", length = 100, nullable = false)
+	@Column(name = "MBL_TELNO", length = 100, nullable = false)
 	private String phoneNumber;
 	
 	@Convert(converter = CryptoConverter.class)
-	@Column(name = "EMAIL", length = 255, nullable = false)
+	@Column(name = "EML", length = 255, nullable = false)
 	private String email;
 	
-	@Column(name = "PREFERRED_LANG_CD", length = 6)
+	@Column(name = "PRFR_LANG_CD", length = 6)
 	private String preferredLangCd;
 	
-	@Column(name = "DORMANT_YN", length = 1, nullable = false)
+	@Column(name = "DRMNC_YN", length = 1, nullable = false)
 	private String dormantYn;
 	
-	@Column(name = "WITHDRAWAL_YN", length = 1, nullable = false)
+	@Column(name = "WHDWL_YN", length = 1, nullable = false)
 	private String withdrawalYn;
 	
 	@Column(name = "DEL_YN", length = 1, nullable = false)

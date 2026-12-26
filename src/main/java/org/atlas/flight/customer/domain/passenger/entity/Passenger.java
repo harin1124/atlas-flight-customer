@@ -20,21 +20,21 @@ import java.time.LocalDateTime;
  */
 @Getter
 @Entity
-@Table(name = "PASSENGER")
+@Table(name = "TBL_PSGR")
 @IdClass(PassengerId.class)
 @EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor(access = lombok.AccessLevel.PROTECTED)
 public class Passenger {
 	@Id
-	@Column(name = "OWNER_CUSTOMER_ID", length = 30, nullable = false)
+	@Column(name = "PSN_CUST_ID", length = 30, nullable = false)
 	private String ownerCustomerId;
 
 	@Id
-	@Column(name = "PASSENGER_CUSTOMER_ID", length = 30, nullable = false)
+	@Column(name = "PSGR_CUST_ID", length = 30, nullable = false)
 	private String passengerCustomerId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "RELATION_CD", length = 6, nullable = false)
+	@Column(name = "REL_CD", length = 6, nullable = false)
 	private RelCd relCd;
 
 	@Column(name = "DEL_YN", length = 1, nullable = false)
